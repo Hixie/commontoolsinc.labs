@@ -95,7 +95,7 @@ export interface SandboxCommandRequest {
   argv: string[];
   cwd?: string;
   env?: Record<string, string>;
-  stdinText?: string;
+  stdin?: string | Uint8Array;
   timeoutMs?: number;
   cfcInvocationContext?: HarnessCfcInvocationContext;
   session?: SandboxSessionName;
@@ -106,7 +106,7 @@ export interface SandboxShellRequest {
   args?: readonly string[];
   cwd?: string;
   env?: Record<string, string>;
-  stdinText?: string;
+  stdin?: string | Uint8Array;
   timeoutMs?: number;
   cfcInvocationContext?: HarnessCfcInvocationContext;
   session?: SandboxSessionName;
