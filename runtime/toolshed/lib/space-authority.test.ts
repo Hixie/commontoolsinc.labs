@@ -323,6 +323,14 @@ describe("authorizeSpaceOwner against real ACL enforcement", () => {
       spaceKeyRetired: () =>
         Promise.reject(new Error("no route to the holder")),
     };
+    // A service principal is no space's key, so nothing is asked about it.
+    expect(
+      (await authorizeSpaceWriter(
+        { ...failing, serviceDids: [alice.did()] },
+        space,
+        alice.did(),
+      )).ok,
+    ).toBe(true);
     for (
       const denial of [
         await authorizeSpaceWriter(failing, space, alice.did()),

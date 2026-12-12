@@ -243,11 +243,13 @@ binding and creates nothing. To a service or delegating principal, admitted or
 refused, the open reports `spaceKey`: `"retired"`, or `"person"` when the key is
 a person's for good, since the space's genesis made it its own OWNER and it
 declares no kind and records no root, none of which changes, or `"active"` for
-any other key, as one whose space has no history yet. An answer that says
-nothing of the key is no answer: the question has failed. A toolshed remembers
-the keys reported persons' and asks again about any other. A key the access list
-does not name holds only what everyone holds, so no toolshed is asked about it,
-and a question that cannot be answered refuses the open.
+any other key, which is not retired now but may come to be: its space has no
+history yet, or only something that can change, such as its current access list,
+makes the key a person's. An answer that says nothing of the key is no answer:
+the question has failed. A toolshed remembers the keys reported persons' and
+asks again about any other. A key the access list does not name holds only what
+everyone holds, so no toolshed is asked about it, and a question that cannot be
+answered refuses the open.
 
 Whether a space that owns itself is a Home is decided in one place,
 `ownsItselfByDelegation` in `runtime/memory/v2/genesis-root.ts`: a space that

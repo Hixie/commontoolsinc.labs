@@ -4818,6 +4818,41 @@ describe("v2-server-acl", () => {
       );
     });
 
+    it("tells nothing of the space's key to an open that only claims to be a service identity's", async () => {
+      await withSpace(
+        "service-claimed",
+        "enforce",
+        async ({ server, store, space }) => {
+          const seq = await deleteElsewhere(store, space, ALICE);
+          const { connection, messages, sessionOpen } = await connect(server);
+          const invocation = {
+            iss: SERVICE,
+            aud: sessionOpen.audience,
+            challenge: sessionOpen.challenge.value,
+          };
+          for (
+            const claim of [
+              // Signed for another server, and naming a principal the
+              // connection has not authenticated.
+              { invocation: { ...invocation, aud: ALICE } },
+              { principal: SERVICE },
+            ]
+          ) {
+            await connection.receive(encodeMemoryBoundary({
+              type: "session.open",
+              requestId: nextRequestId("open"),
+              space,
+              session: {},
+              ...claim,
+            }));
+            expect(nextResponse<SessionOpenResult>(messages).error).toEqual(
+              deletedRefusal(space, seq),
+            );
+          }
+        },
+      );
+    });
+
     /** Each command a session can send, as the session on `space` sends it. */
     const commands: ReadonlyArray<{
       label: string;

@@ -3198,8 +3198,9 @@ export type V2Error = {
  * signs nothing but the space's root delegation, and `"person"` when the key
  * is a person's for good: the space's genesis made it its own OWNER, and the
  * space declares no kind and records no root delegation, none of which ever
- * changes. `"active"` is any other key: it is not retired now and may come to
- * be, as before its space has history.
+ * changes. `"active"` is any other key: it is not retired now, but nothing
+ * makes that permanent. Its space has no history yet, or rests its key's being
+ * a person's on something that can change, as its current access list can.
  */
 export type SpaceKeyStanding = "retired" | "person" | "active";
 
