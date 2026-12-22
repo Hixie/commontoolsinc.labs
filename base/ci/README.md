@@ -72,12 +72,12 @@ comments:
 
 A pull request's labels say how much its run runs, in one vocabulary every
 repository uses: `ci: full` runs everything, and `ci: <n>x` multiplies the tests
-chosen by score by n, which are none on a `nightly` platform. The `ci:`
-namespace holds these run-size labels alone. A repository adds no other `ci:`
-label, and the lane-count job refuses any label beginning `ci:` in another form.
-A need such as "run this lane when that file changes" or "always run this suite"
-is expressed in the topology, as a suite, a variant, or a `reachedBy`
-declaration, not as a label.
+chosen by score by n, which are none on a `nightly` platform. The lane-count job
+refuses a label shaped like these in another form, such as `ci:full` or `ci: 2`,
+and ignores other labels, including a repository's own beginning `ci:`. A need
+such as "run this lane when that file changes" or "always run this suite" is
+expressed in the topology, as a suite, a variant, or a `reachedBy` declaration,
+not as a label.
 
 ## Declaring suites
 

@@ -438,7 +438,7 @@ A pull request's labels say how much it runs. Only `ci: full` changes what runs
 on a platform whose policy is `nightly`, which otherwise runs the mandatory work
 and nothing chosen by score. On an `every-push` platform:
 
-- No label beginning `ci:` runs the work the change makes mandatory and
+- No run-size label runs the work the change makes mandatory and
   `DISCRETIONARY_SECONDS` of tests chosen by score.
 - `ci: <n>x`, where `<n>` is a non-negative decimal such as `2`, `2.5`,
   `0.1` or `.5`, runs the mandatory work and `n` times `DISCRETIONARY_SECONDS`
@@ -455,13 +455,13 @@ and nothing chosen by score. On an `every-push` platform:
   label; without the label, the change reaching the test makes it mandatory
   and gating.
 
-Every label beginning `ci:`, however it is spelled or capitalized, must be
-one of these, and a pull request may carry only one of them. A label such as
-`ci: 2`, `CI: 2x` or `ci: fast`, or two such labels even where they agree,
-fails `plan` with an error naming them, before any lane starts. Labels
-outside that namespace are ignored. The `ci:` namespace holds these run-size
-labels alone, in every repository the package serves: a repository adds no
-other `ci:` label. A need such as "run this lane when that file changes" or
+A label shaped like a run-size label, `ci:` and then `full` or a number,
+however it is spelled or capitalized, must be one of these, and a pull request
+may carry only one of them. A label such as `ci: 2`, `CI: 2x` or `ci:full`,
+or two such labels even where they agree, fails `plan` with an error naming
+them, before any lane starts. Other labels are ignored, including other
+labels beginning `ci:`, such as a repository's `ci:red-main-fix`. A need such
+as "run this lane when that file changes" or
 "always run this suite" is expressed in the topology, as a suite, a variant, or
 a `reachedBy` declaration, not as a label. The scale the count settled on is among
 the arguments it hands the lanes, which each lane's job log shows as

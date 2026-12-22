@@ -520,7 +520,7 @@ describe("what a pull request's labels ask of its run", () => {
     expect(requestedRun([FULL_RUN_LABEL]))
       .toEqual({ ok: true, full: true, scale: 1 });
 
-    const other = requestedRun(["ci: everything"]);
+    const other = requestedRun(["ci:full"]);
     expect(other.ok).toBe(false);
     expect(other.ok ? "" : other.problem).toContain(
       `\`${FULL_RUN_LABEL}\` runs`,
@@ -546,7 +546,7 @@ describe("what a pull request's labels ask of its run", () => {
     }
   });
 
-  it("refuses a label in its namespace it cannot read", () => {
+  it("refuses a run-size label it cannot read", () => {
     for (
       const label of [
         "ci: 2",
@@ -557,7 +557,7 @@ describe("what a pull request's labels ask of its run", () => {
         "CI: 2x",
         "ci: 1.x",
         "ci: 1e3x",
-        "ci: fast",
+        "CI: Full",
       ]
     ) {
       expect(requestedRun([label])).toEqual({
@@ -567,13 +567,20 @@ describe("what a pull request's labels ask of its run", () => {
     }
   });
 
+  it("ignores a label beginning `ci:` that does not ask for a run size", () => {
+    for (const label of ["ci:red-main-fix", "ci: fast", "ci: everything"]) {
+      expect(requestedRun([label, "ci: 2x"]))
+        .toEqual({ ok: true, full: false, scale: 2 });
+    }
+  });
+
   it("refuses two labels saying how much to run, even where they agree", () => {
     for (
       const labels of [
         ["ci: 2x", "ci: full"],
         ["ci: 2x", "ci: 3x"],
         ["ci: 2x", "ci: 2.0x"],
-        ["ci: 2x", "ci: two"],
+        ["ci: 2x", "ci: 2"],
       ]
     ) {
       for (const label of labels) {
@@ -1362,7 +1369,7 @@ describe("how many lanes a run asks for", () => {
     });
 
     it("stops before reading anything at a label it cannot read", async () => {
-      for (const labels of [["ci: two"], ["ci: 2x", "ci: full"]]) {
+      for (const labels of [["ci: 2"], ["ci: 2x", "ci: full"]]) {
         const refused = await counted(...labels);
         expect(refused.status).toBe(1);
         expect(refused.out).toEqual([]);

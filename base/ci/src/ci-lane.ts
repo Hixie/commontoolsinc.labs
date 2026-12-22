@@ -456,8 +456,12 @@ export function parseLaneArgs(
 /** A label that says how much a pull request runs. */
 const SCALE_LABEL = /^ci: (\d+(?:\.\d+)?|\.\d+)x$/;
 
-/** A label in the namespace the run's labels are in, however spelled. */
-const RUN_LABEL = /^\s*ci\s*:/i;
+/**
+ * A label that asks for a run size, however spelled: `ci:` and then `full`
+ * or a number, with or without its `x`. Other labels beginning `ci:` are
+ * not about run size, and a repository may have them.
+ */
+const RUN_LABEL = /^\s*ci\s*:\s*(?:full|[\d.eE+-]*\s*x|[\d.eE+-]+)\s*$/i;
 
 /**
  * What a pull request's labels ask of its run: everything, under
@@ -465,10 +469,11 @@ const RUN_LABEL = /^\s*ci\s*:/i;
  * chosen by score, under `ci: <n>x`; and the default where neither is
  * there.
  *
- * A label beginning `ci:` in any spelling is one of these. Any such label
- * this cannot read, and more than one of them, is a problem: running the
- * default instead would run something the label did not ask for, and say
- * nothing.
+ * A label shaped like one of these, in any spelling, is one of them, so
+ * `ci:full` or `CI: 2X` asks for a run size as much as `ci: full` does.
+ * Any such label this cannot read, and more than one of them, is a
+ * problem: running the default instead would run something the label did
+ * not ask for, and say nothing.
  */
 export function requestedRun(
   labels: readonly string[],
